@@ -1,7 +1,7 @@
 ---
 title: "C-MOOR_AnVIL_tarball"
 output: html_document
-date: "2026-06-03"
+date: "2026-12-03"
 ---
 ## What is the tarball
 
@@ -17,15 +17,31 @@ It makes starting up the RStudio Environment go faster :)
 
 ## Creating the tarball
 
-To create the tarball we must launch an R environment with *only* the libraries installed. Do *not* copy the C-MOOR files and modules from GitHub. Doing this seems to mess up the process (although I am not sure why.) 
+To create the tarball we must create an R environment with *only* the libraries installed. Do *not* copy the C-MOOR files and modules from GitHub. Doing this seems to mess up the process (although I am not sure why.) 
 
-1. On AnVIL, launch an RStudio environment with the C-MOOR_Startup_Script_Tarball_Create.sh script which is stored on the C-MOOR GitHub. This script just installs all the libraries we need (that do not come with the default BioConductor AnVIL RStudio image, like DESeq2 and tidyverse). 1. Go to the terminal and use the following code. In the original AnVIL help thread, you will notice they include these things in their startup script, but I prefer to do it manually and check the path myself.
+1. Note: For bioconductor 3.20 we created this environment using a startup script. In 3.23, creating the environment through the startup script timed out after 30 minutes. As such, we had to create a base RStudio environment and then manually install the packages. Note that in 3.23, some packages such as tidyverse and remotes, which were included in 3.20 are no longer included. ClusterProfiler installation also requires some system packages (like R packages but for the computer - in this case the VM) to be installed:
+
+```{r clusterprofiler_system_packages_code, eval=FALSE}
+# system libraries (sudo needed)
+sudo apt-get update -qq
+sudo apt-get install -y libharfbuzz-dev libfribidi-dev libfreetype6-dev libpng-dev
+
+# if cleaning stale state (sudo because root-owned files may exist)
+sudo rm -rf /home/rstudio/cmoor-files
+```
+
+Naturally, the remotes package will need to be installed prior to installing any data package through remotes. 
+
+2. Confirm that the packages are all installed by checking the file explorer.
+
+3. Go to the terminal and use the following code.
+
 ```{r tarball_code, eval=FALSE}
 cd /home/rstudio
 
 #Create tarball
-#Provide the correct path here. Ex. BioConductor 3.21 uses 4.5-3.20 directory name
-tar -czvf C-MOOR_Packages.tar.gz -C /home/rstudio/R/x86_64-pc-linux-gnu-library/4.5-3.20 .
+#Provide the correct path here. Ex. BioConductor 3.23 uses 4.6-3.23 directory name
+tar -czvf C-MOOR_Packages.tar.gz -C /home/rstudio/R/x86_64-pc-linux-gnu-library/4.6-3.23 .
 #Copy tarball to a google bucket. In this case, we are storing it in the RNA-seq bucket.
 #Common error is curly double quotes instead of straight double quotes.
 gcloud storage cp C-MOOR_Packages.tar.gz "gs://fc-4ab085c4-7fc5-45f2-aa38-b853e928c207/"

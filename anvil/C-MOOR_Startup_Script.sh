@@ -12,7 +12,7 @@
     tar -zxvf C-MOOR_Packages.tar.gz -C /home/rstudio/R/x86_64-pc-linux-gnu-library/4.6-3.23 --overwrite
     rm C-MOOR_Packages.tar.gz
 
-    #Copy the learnr modules from GitHub
+    #Copy the learnr modules from GitHub. Notice we must provide permissions for some files.
     git clone https://github.com/c-moor/cure-rnaseq/ /home/rstudio/cure-rnaseq
     chown -R rstudio:rstudio /home/rstudio/cure-rnaseq
     mv cure-rnaseq cmoor-files
@@ -52,7 +52,7 @@
     
 #Code for catching any errors in package installation    
     
-# 1. Define the packages we want to test
+# 1. Define the packages we want to test to make sure they are properly installed
 my_packages=(
     "learnr"
     "clusterProfiler"
