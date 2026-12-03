@@ -9,23 +9,23 @@
     #Copy the packages' preinstalled files from the tarball
     gcloud storage cp "gs://fc-4ab085c4-7fc5-45f2-aa38-b853e928c207/C-MOOR_Packages.tar.gz" /home/rstudio
     #Note that Bioconductor 3.21 loads with the linux libraries as 4.5-3.20. Future Bioconductor versions may change this path.
-    tar -zxvf C-MOOR_Packages.tar.gz -C /home/rstudio/R/x86_64-pc-linux-gnu-library/4.5-3.20 --overwrite
+    tar -zxvf C-MOOR_Packages.tar.gz -C /home/rstudio/R/x86_64-pc-linux-gnu-library/4.6-3.23 --overwrite
     rm C-MOOR_Packages.tar.gz
 
     #Copy the learnr modules from GitHub
     git clone https://github.com/c-moor/cure-rnaseq/ /home/rstudio/cure-rnaseq
-    chown -R 1000 /home/rstudio/cure-rnaseq
+    chown -R rstudio:rstudio /home/rstudio/cure-rnaseq
     mv cure-rnaseq cmoor-files
     
     #Reorganize the modules into miniCURE curricula and samples 
     cd /home/rstudio
-    chown -R 1000 /home/rstudio
+    chown -R rstudio:rstudio /home/rstudio
     mkdir rnaseq
     mkdir 16s
     mkdir samplers
-    chown -R 1000 /home/rstudio/16s
-    chown -R 1000 /home/rstudio/rnaseq
-    chown -R 1000 /home/rstudio/samplers
+    chown -R rstudio:rstudio /home/rstudio/16s
+    chown -R rstudio:rstudio /home/rstudio/rnaseq
+    chown -R rstudio:rstudio /home/rstudio/samplers
 
     cd /home/rstudio/rnaseq
 
@@ -67,6 +67,7 @@ my_packages=(
     "SharonBrainData"
     "HumanGutMicrobiomeData"
     "SchaumOrganData"
+    "tidyverse"
 )
 
 # 2. Check each package completely silently. R will NEVER throw an error or exit non-zero.
