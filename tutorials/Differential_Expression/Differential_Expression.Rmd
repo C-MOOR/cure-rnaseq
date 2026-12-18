@@ -85,15 +85,21 @@ getClusterProfilerGenes <- function (x, i) {
   pull( SYMBOL )
 }
 
+
 plotAcrossRegions <- function( x ) {
   df <- data.frame(counts(midgut, normalized = TRUE)[x,], midgut_tsv$condition)
   colnames(df) <- c("counts", "region")
-  df <- df[10:30,]
+  df <- df[10:30,]   # keep the 7 fine regions; drop pooled a1_3 / CuLFCFe / p1_4
   df$region <- fct_relevel( factor( df$region ), "a1", "a2_3", "Cu", "LFCFe", "Fe", "p1", "p2_4" )
   ggplot( df ) +
-    geom_bar( aes( region, counts ), stat="identity" ) +
+    stat_summary( aes( region, counts ), fun = mean, geom = "col", fill = "grey55" ) +
+    geom_jitter( aes( region, counts ), height=0, width = 0.15, alpha= 0.6, size = 1.2, color = "grey15" ) +
+    ggtitle(x) +
+    ylab("Average normalized counts") +
+    theme_bw() +
     theme( axis.text.x = element_text( angle=90, vjust=0.5 ) )
 }
+
 
 
 ```
